@@ -1,1 +1,37 @@
-
+work = True
+while work:
+    task_number = input('\nВведите номер задачи: ')
+    whole_amount2 = 0
+    target_amount3 = 0
+    match task_number:
+        case '1':
+            print('Задача 1 из ДЗ 23-24:')
+            number1 = int(input('Введите число, которое возвести в степень: '))
+            power = int(input('Введите степень, в которую возвести число: '))
+            print(f'Число {number1} в степени {power} равно {number1 ** power}')
+        case '2':
+            print('Задача 2 из ДЗ 23-24:')
+            for number in range(100, 1000):
+                num_string = str(number)
+                if (num_string[0] == num_string[1] or num_string[0] == num_string[2]
+                        or num_string[1] == num_string[2]):
+                    whole_amount2 += 1
+                    print(f'Число {number} - подходит под условие')
+            print(f'Общее количество целых чисел по условию: {whole_amo2unt}')
+        case '3':
+            print('Задача 3 из ДЗ 23-24:')
+            equal_found = False
+            for number in range(100, 10000):
+                num_string = str(number)
+                for digit in num_string:
+                    if num_string.count(digit) > 1:
+                        equal_found = True
+                        break
+                if not equal_found:
+                    target_amount3 += 1
+                    print(f'Число {number} - подходит под условие')
+                equal_found = False
+            print(f'Общее количество целых чисел по условию: {target_amount3}')
+        case '4':
+            number4 = input('Введите число, в котором удалить 3 и 6: ')
+            
