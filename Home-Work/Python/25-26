@@ -49,4 +49,25 @@ while work:
                     res_list.append(digit)
             print(f'Результат 3: {''.join(res_list)}')
         case '5':
-            pass
+            print()
+            employees = []
+            for employee_input in range(12):
+                user_input5 = input(f'Введите зарплату сотрудника {employee_input + 1}, разделяя пробелами месяца: ')
+                employees.append(user_input5.split())
+                employees[employee_input].append(int(employees[employee_input][0]) + int(employees[employee_input][1]) + int(employees[employee_input][2]))
+            print()
+            salary_sum = 0
+            for employee_num in range(len(employees)):
+                salary_sum += employees[employee_num][3]
+                print(f'Зарплата сотрудника {employee_num + 1} за квартал: {employees[employee_num][3]}')
+            print()
+            print(f'Общая выплата по всем сотрудникам за квартал: {salary_sum}')
+
+
+
+
+
+
+
+
+
