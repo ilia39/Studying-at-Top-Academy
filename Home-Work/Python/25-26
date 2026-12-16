@@ -34,4 +34,19 @@ while work:
             print(f'Общее количество целых чисел по условию: {target_amount3}')
         case '4':
             number4 = input('Введите число, в котором удалить 3 и 6: ')
-            
+            number4_2 = number4
+            number4_3 = number4
+            res_list = []
+            tarnslation_table = str.maketrans('', '', '36')
+            number4 = number4.translate(tarnslation_table)
+            print(f'Результат: {number4}')
+            print('\nТо же, только через replace и удаляем 4 и 5:')
+            number4_2 = number4_2.replace('4', '').replace('5', '')
+            print(f'Результат 2: {number4_2}')
+            print('\nТо же, только через стандартный метод циклом, списком, join-ом и удаляем 1 и 2')
+            for digit in number4_3:
+                if digit != '1' and digit != '2':
+                    res_list.append(digit)
+            print(f'Результат 3: {''.join(res_list)}')
+        case '5':
+            pass
