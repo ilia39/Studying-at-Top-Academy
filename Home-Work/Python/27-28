@@ -4,9 +4,9 @@ user_string = input('Введите строку: ')
 word_to_change = input('Введите слово для замены: ')
 changer_word = input('Введите слово, которым заменить: ')
 
-user_string = 'Миру мир и труд и май. Мир разный.'
+user_string = 'Миру мир и труд и май. Мир разный. Мир.'
 word_to_change = 'мир'
-changer_word = 'планету'
+changer_word = 'планета'
 
 # Способ через replace
 print(user_string.lower().replace(word_to_change, changer_word))
@@ -14,3 +14,20 @@ print(user_string.lower().replace(word_to_change, changer_word))
 # Способ через регулярные выражения - нужен если надо не тронуть слово, которое находится в другом падеже или склонении.
 # "Миру" не будет тронуто, в остальных случаях замена сработает. Вместо разбиения по словам в список.
 print(re.sub(rf'\b{word_to_change}\b', changer_word, user_string, flags = re.IGNORECASE))
+
+# И наконец через разбиение фразы на список слов. Тут зато можно поддерживать капитализацию заглавных букв.
+words_list = user_string.split()
+signs = '.,!?:;'
+print(words_list)
+for pos, word in enumerate(words_list):
+    if word[-1:] in signs:
+        if word[:-1] == word_to_change:
+            words_list[pos] = changer_word + '.'
+        elif word[:-1] == word_to_change.capitalize():
+            words_list[pos] = changer_word.capitalize() + '.'
+    else:
+        if word == word_to_change:
+            words_list[pos] = changer_word
+        elif word == word_to_change.capitalize():
+            words_list[pos] = changer_word.capitalize()
+print(' '.join(words_list))
